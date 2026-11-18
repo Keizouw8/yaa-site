@@ -1,38 +1,5 @@
 <style>
-#container {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    width: 100%;
-    gap: 20px; 
-    box-sizing: border-box;
-}
-#fall, #spring {
-    width: 400px; 
-    display: flex;
-    flex-direction: column; 
-    align-items: center;  
-    justify-content: center;
-    border: 2px solid black;
-    padding: 20px;
-	margin: 35px;
-	border-radius: 25px; 
-    box-sizing: border-box;
-}
-#leaf, #flower {
-    max-height: 300px;
-    width: auto;
-}
-#fall h1, #fall p, #spring h1, #spring p {
-    margin: 10px 0 0 0;
-}
 
-@media (max-width: 768px) {
-    #container {
-        flex-direction: column;
-        align-items: center;
-    }
-}
 button{ 
 	cursor: pointer; 
 	padding: 10px; 
@@ -45,27 +12,67 @@ button{
 	font-weight: bold; 
 	margin-top: 10px; 
 }
-</style>
+#banner {
+    background-color: rgb(229, 240, 169); 
+    text-align: center;
+    border-radius: 20px; 
+    padding: 10px; 
+    width: 100%;
+    margin: 0 auto; 
+}
+#flower {
+    height: 150px; 
+}
+#main {
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    height: 80px; 
+}
+#springtext {
+    font-size: 80px; 
+}
+.centere {
+    text-align: center; 
+}
+.submissionbox {
+    height: 400px; 
+    width: 500px;
+    border: 2px solid black; 
+    margin: 50px; 
+    border-radius: 20px;
+    display: flex; 
+    justify-content: center; 
+    align-items: flex-end;  
 
-<div id="container">
-<!-- code for the new custom form
-    <div id="fall">
-        <img src="/fall.png" id="leaf">
-        <h1>Fall Term</h1>
-        <p>Submission Deadline: October 31st</p> 
-		<button onclick={() => window.open('/fallform', '_blank')}>Submit for Fall ↓</button> 
-    </div>
--->
-        <div id="fall">
-        <img src="/fall.png" id="leaf">
-        <h1>Fall Term</h1>
-        <p>Submission Deadline: October 31st</p> 
-		<button onclick={() => window.open('https://forms.gle/oPvN9hZEdjoEcWSt9', '_blank')}>Submit for Fall ↓</button> 
-    </div>
-    <div id="spring">
+}
+#submissioncontainer {
+    display: flex; 
+    justify-content: center; 
+
+}
+.submissionbutton {
+    margin: 20px; 
+}
+</style>
+<div class="centere">
+    <div id="banner">
+    <div id="top"><h2>Submitting For</h2></div>
+    <div id="main">
         <img src="/spring.png" id="flower">
-        <h1>Spring Term</h1>
-        <p>Submission Deadline: April 30th</p>
-		<button onclick={() =>window.open('https://forms.gle/n4pKV2BzDVMkhEfV7', '_blank')}>Submit for Spring ↓</button> 
+        <h1 id="springtext">Spring 2026</h1>
+        <img src="/spring.png" id="flower">
+    </div>
+    <br>
+    <h4>Emphasizing argumentative essays worked on in class. Creative writing is still accepted!</h4>
+    <h4>Submission Deadline: April 30th</h4>
     </div>
 </div>
+    <div id="submissioncontainer">
+    <div class="submissionbox">
+        <button class="submissionbutton">I am submitting as a student ↓</button>
+    </div>
+    <div class="submissionbox">
+    <button class="submissionbutton">I am submitting stories as a teacher ↓</button>
+    </div>
+    </div>

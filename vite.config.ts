@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
 	server: {
-		allowedHosts: ['piper-unshepherded-sequently.ngrok-free.dev']
+		allowedHosts: true,
 	},
 	plugins: [sveltekit()]
 });
