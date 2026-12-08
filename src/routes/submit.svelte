@@ -54,7 +54,56 @@ button{
 .submissionbutton {
     margin: 20px; 
 }
+.hidden {
+    display: none;
+}
+.visible {
+    display: block; 
+}
+#background, #teacherbackground {
+    background-color: rgba(0, 0, 0, 0.37); 
+    width: 100vw; 
+    height: 100vh; 
+    position: fixed;
+    z-index: 12; 
+    inset: 0;  
+    top: 0px;
+    left: 0px; 
+}
+#fallform, #teacherform {
+    position: fixed;
+    inset: 0; 
+    margin: auto; 
+    z-index: 999; 
+    width: 80vw; 
+    height: 60vh; 
+}
+#close, #teacherclose {
+    z-index: 999; 
+    position: fixed; 
+    right: 10px;
+    top: 10px; 
+    font-size: 40px;
+    color: white; 
+    cursor: pointer; 
+    margin: 0;
+    line-height: 1; 
+}
 </style>
+<div id="invisible" class="hidden">
+    <div id="background">
+
+    </div>
+    <h1 id="close" onclick={closeForm}>X</h1>
+    <iframe src="/studentform" id="fallform">Please upgrade to browser that supports iframes. </iframe>
+</div>
+<div id="invisibleteacher" class="hidden">
+    <div id="teacherbackground">
+
+    </div>
+    <h1 id="teacherclose" onclick={closeTeacherForm}>X</h1>
+    <iframe src="/teacherform" id="teacherform">Please upgrade to browser that supports iframes. </iframe>
+</div>
 <div class="centere">
     <div id="banner">
     <div id="top"><h2>Submitting For</h2></div>
@@ -70,9 +119,23 @@ button{
 </div>
     <div id="submissioncontainer">
     <div class="submissionbox">
-        <button class="submissionbutton">I am submitting as a student ↓</button>
+        <button class="submissionbutton" onclick={showForm}>I am submitting as a student ↓</button>
     </div>
     <div class="submissionbox">
-    <button class="submissionbutton">I am submitting stories as a teacher ↓</button>
+    <button class="submissionbutton" onclick={showTeacherForm}>I am submitting stories as a teacher ↓</button>
     </div>
     </div>
+    <script>
+    function showForm() {
+        document.getElementById("invisible")?.classList.remove("hidden");
+    }
+    function closeForm() {
+        document.getElementById("invisible")?.classList.add("hidden");
+    }
+    function showTeacherForm() {
+        document.getElementById("invisibleteacher")?.classList.remove("hidden");
+    }
+    function closeTeacherForm() {
+        document.getElementById("invisibleteacher")?.classList.add("hidden");
+    }
+    </script>
