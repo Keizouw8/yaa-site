@@ -41,9 +41,10 @@ button{
     border: 2px solid black; 
     margin: 50px; 
     border-radius: 20px;
-    display: flex; 
-    justify-content: center; 
-    align-items: flex-end;  
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
 
 }
 #submissioncontainer {
@@ -89,6 +90,13 @@ button{
     margin: 0;
     line-height: 1; 
 }
+.submissionpic {
+    flex: 1;
+    min-height: 0;
+    max-width: 100%;
+    object-fit: contain;
+    margin-top: 20px;
+}
 </style>
 <div id="invisible" class="hidden">
     <div id="background">
@@ -119,9 +127,12 @@ button{
 </div>
     <div id="submissioncontainer">
     <div class="submissionbox">
-        <button class="submissionbutton" onclick={showForm}>I am submitting as a student ↓</button>
+        <img src="/photos/Student.webp" class="submissionpic">
+        <button class="submissionbutton" onclick={showForm}>I am submitting stories as a student ↓</button>
     </div>
+    
     <div class="submissionbox">
+                <img src="/photos/Teacher.webp" class="submissionpic">
     <button class="submissionbutton" onclick={showTeacherForm}>I am submitting stories as a teacher ↓</button>
     </div>
     </div>
