@@ -1,0 +1,7 @@
+{
+  "name": "yaa-submissions-sync",
+  "main": "worker.js",
+  "compatibility_date": "2025-12-23",
+  "workers_dev": true,
+  "preview_urls": false
+}

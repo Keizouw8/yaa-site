@@ -7,14 +7,6 @@
     <img src="/team/team.png" id="team_photo">
     <section class="team-section">
         <div class="team-container">
-            <div class="team-card">
-                <div class="image-box"><img src="/team/shruthi.JPG"></div>
-                <div class="member-info">
-                    <h3>Shruthi Inamdar</h3>
-                    <p class="role">Lead of Finance and Communications</p>
-                    <p class="email">sinamdar@davidsonacademy.unr.edu</p>
-                </div>
-            </div>
 
             <div class="team-card">
                 <div class="image-box"><img src="/team/ishan.png"></div>

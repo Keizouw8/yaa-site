@@ -10,6 +10,7 @@
   let pendingSubmission = null
   /** @type {Promise<string> | null} */
   let docxPreview = null
+  let schoolLabel = ''
 
   /** @param {SubmitEvent & { currentTarget: HTMLFormElement }} event */
   function previewForm(event) {
@@ -38,6 +39,7 @@
     }
 
     pendingSubmission = formData
+    schoolLabel = /** @type {HTMLSelectElement} */ (event.currentTarget.elements.namedItem('school')).selectedOptions[0].text
     if (fileName.endsWith('.pdf')) pdfUrl = URL.createObjectURL(file)
     if (fileName.endsWith('.docx')) {
       const mammothUrl = 'https://cdn.jsdelivr.net/npm/mammoth@1.13.0/mammoth.browser.min.js/+esm'
@@ -91,8 +93,19 @@
   position: fixed; 
   left: 0px; 
   top: 0px; 
-  background-color: white; 
+  background-color: white;
+  overflow-y: auto;
 }
+  table {
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+  th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+  }
   #congratulations {
     z-index: 999;
     text-align: center; 
@@ -110,7 +123,26 @@
 </style>
 
 {#if pendingSubmission}
+  {@const file = pendingSubmission.get('file')}
+  {@const grades = pendingSubmission.getAll('grade')}
   <div id="confirmation">
+    <table>
+      <tbody>
+        <tr><th>Email</th><td>{pendingSubmission.get('email')}</td></tr>
+        <tr><th>Story Title</th><td>{pendingSubmission.get('title')}</td></tr>
+        <tr>
+          <th>Author(s)</th>
+          <td>
+            {#each pendingSubmission.getAll('info') as name, index}
+            {name} ({grades[index]}th grade)<br>
+            {/each}
+          </td>
+        </tr>
+        <tr><th>School</th><td>{pendingSubmission.get('schoolname') || schoolLabel}</td></tr>
+        <tr><th>Blurb</th><td>{pendingSubmission.get('blurb')}</td></tr>
+        <tr><th>Story File</th><td>{file instanceof File ? file.name : ''}</td></tr>
+      </tbody>
+    </table>
     {#if pdfUrl}
       <iframe title="PDF story preview" src={pdfUrl} width="80%" height="80%"></iframe>
     {:else if docxPreview}
